@@ -95,6 +95,18 @@ const Index = () => {
             </div>
           </div>
 
+              <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
+                <a href="https://ko-fi.com/M7W22C5JNI" target="_blank" rel="noopener noreferrer">
+                  <img src="https://img.shields.io/badge/Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Support me on Ko-fi" className="h-9 w-auto" />
+                </a>
+                <a href="https://buymeacoffee.com/aayusharyaiam" target="_blank" rel="noopener noreferrer">
+                  <img src="https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee" className="h-9 w-auto" />
+                </a>
+                <a href="https://github.com/sponsors/aayusharyaiam" target="_blank" rel="noopener noreferrer">
+                  <img src="https://img.shields.io/badge/Sponsor-24292F?style=for-the-badge&logo=githubsponsors&logoColor=EA4AAA" alt="Sponsor on GitHub" className="h-9 w-auto" />
+                </a>
+              </div>
+
           {/* Bottom Bar */}
           <div className="border-t-2 border-dashed border-pencil/20 pt-6 text-center">
             <p className="font-hand text-pencil/50 flex items-center justify-center gap-1">
