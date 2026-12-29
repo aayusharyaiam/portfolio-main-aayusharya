@@ -19,9 +19,9 @@ const uniqueQuotes = [
 ];
 
 const experiences = [
-  { role: "Co-Head Web Developer", company: "Technika'26", year: "2025–Present" },
-  { role: "Co-Head Web Developer", company: "Prakrida'26", year: "2025–Present" },
-  { role: "Co Web-Dev", company: "IEEE Student Branch", year: "2024–Present" }
+  { role: "Web Dev & Management Head", company: "Technika'27", year: "2026–Present" },
+  { role: "Summer Research Intern", company: "Aerospace Engg, BIT Mesra", year: "2026" },
+  { role: "Co-Head Web Developer", company: "Prakrida'26", year: "2026" }
 ];
 
 const skillList = ["Python", "C/C++", "Golang", "JavaScript", "ReactJS", "Node.js", "MongoDB", "Tailwind"];
