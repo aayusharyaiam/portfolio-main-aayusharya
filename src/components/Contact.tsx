@@ -1,7 +1,36 @@
+import { useState, type FormEvent } from 'react';
 import { Send, MapPin, Mail, Phone, ExternalLink } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+// FormSubmit can stall for a long time; stop waiting and offer email instead.
+const SEND_TIMEOUT_MS = 30_000;
+
 export const Contact = () => {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === 'sending') return;
+    const form = e.currentTarget;
+    setStatus('sending');
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/connect@aayusharya.tech', {
+        method: 'POST',
+        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const data = await response.json();
+      // FormSubmit returns success as a string, so "false" would be truthy.
+      if (String(data.success) !== 'true') throw new Error(data.message);
+      form.reset();
+      setStatus('sent');
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      setStatus('failed');
+    }
+  };
+
   return (
     <section id="contact" className="py-20 px-6 bg-pencil/5 w-full">
       <div className="max-w-5xl mx-auto">
@@ -99,6 +128,7 @@ export const Contact = () => {
               <form 
                 action="https://formsubmit.co/connect@aayusharya.tech" 
                 method="POST" 
+                onSubmit={handleSubmit}
                 className="space-y-6"
               >
                 {/* Formsubmit specific hidden inputs to customize behavior without backend */}
@@ -156,11 +186,24 @@ export const Contact = () => {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.95 }}
                   type="submit"
+                  disabled={status === 'sending'}
                   className="btn-sketchy w-full flex items-center justify-center gap-2 group"
                 >
                   <Send className="h-5 w-5 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" strokeWidth={2.5} />
-                  Send Message
+                  {status === 'sending' ? 'Sending...' : 'Send Message'}
                 </motion.button>
+
+                {status === 'sent' && (
+                  <p role="status" className="font-hand text-xl text-pencil">
+                    Message sent. Thank you!
+                  </p>
+                )}
+                {status === 'failed' && (
+                  <p role="alert" className="font-hand text-xl text-pencil">
+                    Your message could not be confirmed as sent. Please email me at{' '}
+                    <a href="mailto:connect@aayusharya.tech" className="underline">connect@aayusharya.tech</a>.
+                  </p>
+                )}
               </form>
               
               {/* Decorative doodles */}

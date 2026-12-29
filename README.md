@@ -17,7 +17,7 @@ Personal portfolio for Aayush Arya, a full-stack web developer. The site present
 - Responsive sections for Home, About, Projects, Skills, Experience, Highlights, and Contact.
 - Featured work including Technika'26, Prakrida'26, IEEE Student Branch, and IMPACT'25.
 - Resume viewer with an animated receipt-style modal and the bundled PDF at `src/assets/AayushArya_Resume.pdf`.
-- Contact form submitted through FormSubmit; no application backend is required.
+- Contact form submits to FormSubmit, reports sending and completion status, and provides an email fallback if delivery cannot be confirmed.
 - External links to GitHub, LinkedIn, LeetCode, live projects, and public source repositories.
 
 ## Tech Stack
@@ -80,7 +80,7 @@ The application currently exposes the portfolio at `/` and a fallback `NotFound`
 
 ## Contact Form
 
-The form in `src/components/Contact.tsx` posts directly to FormSubmit using the configured portfolio email address. When changing the recipient, update the form action and verify the new address with FormSubmit before deploying.
+The form in `src/components/Contact.tsx` posts directly to FormSubmit using `connect@aayusharya.tech`. It reports whether submission was confirmed and offers a direct email link if it cannot confirm delivery. When changing the recipient, update the FormSubmit endpoint and verify the new address with FormSubmit before deploying.
 
 ## Links
 
