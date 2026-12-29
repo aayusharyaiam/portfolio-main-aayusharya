@@ -8,7 +8,7 @@
 
 Personal portfolio for Aayush Arya, a full-stack web developer. The site presents selected projects, technical skills, experience, certifications, social profiles, and contact details through a responsive single-page experience.
 
-**Live site:** [portfolio-main-aayusharya.vercel.app](https://portfolio-main-aayusharya.vercel.app/)
+**Live site:** [www.aayusharya.tech](https://www.aayusharya.tech/)
 
 ## Highlights
 
