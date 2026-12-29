@@ -2,7 +2,13 @@ import { useState, type FormEvent } from 'react';
 import { Send, MapPin, Mail, Phone, ExternalLink } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-// FormSubmit can stall for a long time; stop waiting and offer email instead.
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+
+// Web3Forms access key, set at build time. It is still visible in the built site,
+// which is fine: it only allows sending to my inbox.
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
+
+// Stop waiting if the form service stalls, and offer email instead.
 const SEND_TIMEOUT_MS = 30_000;
 
 export const Contact = () => {
@@ -14,15 +20,14 @@ export const Contact = () => {
     const form = e.currentTarget;
     setStatus('sending');
     try {
-      const response = await fetch('https://formsubmit.co/ajax/connect@aayusharya.tech', {
+      const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
       const data = await response.json();
-      // FormSubmit returns success as a string, so "false" would be truthy.
-      if (String(data.success) !== 'true') throw new Error(data.message);
+      if (data.success !== true) throw new Error(data.message);
       form.reset();
       setStatus('sent');
     } catch (error) {
@@ -124,16 +129,16 @@ export const Contact = () => {
             className="md:col-span-7"
           >
             <div className="wobbly-card-alt bg-white h-full relative">
-              {/* Formsubmit.co integration */}
+              {/* Web3Forms integration */}
               <form 
-                action="https://formsubmit.co/connect@aayusharya.tech" 
+                action={FORM_ENDPOINT} 
                 method="POST" 
                 onSubmit={handleSubmit}
                 className="space-y-6"
               >
-                {/* Formsubmit specific hidden inputs to customize behavior without backend */}
-                <input type="hidden" name="_subject" value="New submission from Portfolio!" />
-                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+                <input type="hidden" name="subject" value="New message from classic.aayusharya.tech" />
+                <input type="hidden" name="from_name" value="Classic portfolio" />
                 
                 <p className="font-hand text-xl text-pencil/80 mb-6">
                   Got a question or proposal, or just want to say hello? Go ahead.

@@ -17,7 +17,7 @@ Personal portfolio for Aayush Arya, a full-stack web developer. The site present
 - Responsive sections for Home, About, Projects, Skills, Experience, Highlights, and Contact.
 - Featured work including Technika'26, Prakrida'26, IEEE Student Branch, and IMPACT'25.
 - Resume viewer with an animated receipt-style modal and the bundled PDF at `src/assets/AayushArya_Resume.pdf`.
-- Contact form submits to FormSubmit, reports sending and completion status, and provides an email fallback if delivery cannot be confirmed.
+- Contact form submits to Web3Forms, reports sending and completion status, and provides an email fallback if delivery cannot be confirmed.
 - External links to GitHub, LinkedIn, LeetCode, live projects, and public source repositories.
 
 ## Tech Stack
@@ -80,7 +80,7 @@ The application currently exposes the portfolio at `/` and a fallback `NotFound`
 
 ## Contact Form
 
-The form in `src/components/Contact.tsx` posts directly to FormSubmit using `connect@aayusharya.tech`. It reports whether submission was confirmed and offers a direct email link if it cannot confirm delivery. When changing the recipient, update the FormSubmit endpoint and verify the new address with FormSubmit before deploying.
+The form in `src/components/Contact.tsx` submits to Web3Forms at `https://api.web3forms.com/submit` and delivers to `connect@aayusharya.tech`. It reports whether submission was confirmed and offers a direct email link if it cannot confirm delivery. The recipient is tied to the Web3Forms access key in `VITE_WEB3FORMS_KEY`, read at build time. Set it in Vercel and, for local work, in `.env.local` using `.env.example` as a reference. The key is visible in the built site by design. To change the recipient, create a new key, update the variable, and redeploy.
 
 ## Links
 
