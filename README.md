@@ -15,7 +15,7 @@ Personal portfolio for Aayush Arya, a full-stack web developer. The site present
 - Hand-drawn paper-and-pencil visual style with custom Tailwind utilities.
 - Animated hero, section reveals, parallax elements, hover states, and SVG path animations with Framer Motion.
 - Responsive sections for Home, About, Projects, Skills, Experience, Highlights, and Contact.
-- Featured work including Technika'26, Prakrida'26, IEEE Student Branch, Bharti AI, IMPACT'25, and Lifeer.
+- Featured work including Technika'26, Prakrida'26, IEEE Student Branch, and IMPACT'25.
 - Resume viewer with an animated receipt-style modal and the bundled PDF at `src/assets/AayushArya_Resume.pdf`.
 - Contact form submitted through FormSubmit; no application backend is required.
 - External links to GitHub, LinkedIn, LeetCode, live projects, and public source repositories.

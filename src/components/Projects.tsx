@@ -67,14 +67,6 @@ export const Projects = () => {
       live: "https://www.ieeebitp.in/"
     },
     {
-      title: "Bharti AI",
-      description: "A Gen-AI SaaS platform leveraging multiple LLMs to generate high-quality, plagiarism-free text, code, audio, and visual content, with robust authentication mechanisms.",
-      tags: ["React", "Express", "MongoDB", "OpenAI"],
-      role: "Full Stack Developer",
-      tagline: "Gen-AI Content Platform",
-      category: "AI Integration"
-    },
-    {
       title: "IMPACT'25",
       description: "Web portal for an International Conference attended by global scholars. Designed responsive interfaces to manage event schedules and speaker details.",
       tags: ["React", "TailwindCSS", "Vite"],
@@ -83,14 +75,6 @@ export const Projects = () => {
       category: "Frontend",
       repo: "https://github.com/aayusharyaiam/cse_conference",
       live: "https://impact.bitmesra.ac.in/"
-    },
-    {
-      title: "Lifeer",
-      description: "Full-stack productivity dashboard allowing users to track habits, manage tasks, and visualize daily goals with customized charts and intuitive UI.",
-      tags: ["React", "Node.js", "MongoDB", "Express"],
-      role: "Full Stack Developer",
-      tagline: "Productivity Tracking App",
-      category: "Full Stack"
     }
   ];
 
