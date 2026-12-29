@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://www.aayusharya.tech/sitemap.xml
+Sitemap: https://classic.aayusharya.tech/sitemap.xml
